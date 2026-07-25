@@ -1,65 +1,81 @@
-import Image from "next/image";
+import Link from "next/link";
+import { Container } from "@/components/ui/Container";
+import { Typography } from "@/components/ui/Typography";
+import { ProjectListItem } from "@/components/projects/ProjectListItem";
+import { getFeaturedProjects } from "@/data/projects";
 
-export default function Home() {
+export default function HomePage() {
+  const featured = getFeaturedProjects();
+
   return (
-    <div className="flex flex-col flex-1 items-center justify-center bg-zinc-50 font-sans dark:bg-black">
-      <main className="flex flex-1 w-full max-w-3xl flex-col items-center justify-between py-32 px-16 bg-white dark:bg-black sm:items-start">
-        <Image
-          className="dark:invert"
-          src="/next.svg"
-          alt="Next.js logo"
-          width={100}
-          height={20}
-          priority
-        />
-        <div className="flex flex-col items-center gap-6 text-center sm:items-start sm:text-left">
-          <h1 className="max-w-xs text-3xl font-semibold leading-10 tracking-tight text-black dark:text-zinc-50">
-            To get started, edit the page.tsx file.
-          </h1>
-          <p className="max-w-md text-lg leading-8 text-zinc-600 dark:text-zinc-400">
-            Looking for a starting point or more instructions? Head over to{" "}
-            <a
-              href="https://vercel.com/templates?framework=next.js&utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Templates
-            </a>{" "}
-            or the{" "}
-            <a
-              href="https://nextjs.org/learn?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-              className="font-medium text-zinc-950 dark:text-zinc-50"
-            >
-              Learning
-            </a>{" "}
-            center.
-          </p>
-        </div>
-        <div className="flex flex-col gap-4 text-base font-medium sm:flex-row">
-          <a
-            className="flex h-12 w-full items-center justify-center gap-2 rounded-full bg-foreground px-5 text-background transition-colors hover:bg-[#383838] dark:hover:bg-[#ccc] md:w-[158px]"
-            href="https://vercel.com/new?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+    <div>
+      {/* Hero — brand-first, one composition */}
+      <section className="border-b border-border">
+        <Container className="flex min-h-[70vh] flex-col justify-end pb-16 pt-20 md:pb-24 md:pt-28">
+          <Typography
+            variant="label"
+            className="animate-fade-up mb-6 text-accent"
           >
-            <Image
-              className="dark:invert"
-              src="/vercel.svg"
-              alt="Vercel logomark"
-              width={16}
-              height={16}
-            />
-            Deploy Now
-          </a>
-          <a
-            className="flex h-12 w-full items-center justify-center rounded-full border border-solid border-black/[.08] px-5 transition-colors hover:border-transparent hover:bg-black/[.04] dark:border-white/[.145] dark:hover:bg-[#1a1a1a] md:w-[158px]"
-            href="https://nextjs.org/docs?utm_source=create-next-app&utm_medium=appdir-template-tw&utm_campaign=create-next-app"
-            target="_blank"
-            rel="noopener noreferrer"
+            UX/UI · Design Systems · Design Engineering
+          </Typography>
+          <Typography
+            as="h1"
+            variant="display"
+            className="animate-fade-up max-w-3xl"
           >
-            Documentation
-          </a>
-        </div>
-      </main>
+            kittigorn wannathip
+          </Typography>
+          <Typography
+            variant="lead"
+            className="animate-fade-up-delay mt-6 max-w-xl"
+          >
+            I design and engineer systems that help teams ship coherent,
+            accessible product experiences—with less friction and more craft.
+          </Typography>
+          <div className="animate-fade-up-delay mt-10 flex flex-wrap gap-3">
+            <Link
+              href="/projects"
+              className="inline-flex h-10 items-center justify-center rounded-md bg-accent px-4 text-sm font-medium text-accent-foreground transition-opacity hover:opacity-90"
+            >
+              View all projects
+            </Link>
+            <Link
+              href="/about"
+              className="inline-flex h-10 items-center justify-center rounded-md border border-border-strong px-4 text-sm font-medium text-foreground transition-colors hover:bg-surface"
+            >
+              About me
+            </Link>
+          </div>
+        </Container>
+      </section>
+
+      {/* Featured projects — vertical stack, image left / details right */}
+      <section>
+        <Container className="py-16 md:py-24">
+          <div className="mb-12 flex items-end justify-between gap-4">
+            <div>
+              <Typography variant="label" className="mb-3">
+                Selected work
+              </Typography>
+              <Typography as="h2" variant="h2">
+                Featured projects
+              </Typography>
+            </div>
+            <Link
+              href="/projects"
+              className="hidden text-sm font-medium text-accent underline-offset-4 hover:underline sm:inline"
+            >
+              See all
+            </Link>
+          </div>
+
+          <div>
+            {featured.map((project) => (
+              <ProjectListItem key={project.slug} project={project} />
+            ))}
+          </div>
+        </Container>
+      </section>
     </div>
   );
 }
